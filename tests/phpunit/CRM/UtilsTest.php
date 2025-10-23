@@ -55,7 +55,7 @@ class CRM_Smsinbox_SmsSenderTest extends \PHPUnit_Framework_TestCase implements 
       CRM_Bedsafe_Utils::getAddressCoordinatesWithException($testContact['id']);
       $this->fail('This should have asserted.');
     }
-    catch (CiviCRM_API3_Exception $exception) {
+    catch (CRM_Core_Exception $exception) {
       $this->assertEquals(0, $exception->getCode());
     }
 

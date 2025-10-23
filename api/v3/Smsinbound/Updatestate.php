@@ -24,7 +24,7 @@ function _civicrm_api3_smsinbound_Updatestate_spec(&$spec) {
  *
  * @see civicrm_api3_create_success
  *
- * @throws API_Exception
+ * @throws CRM_Core_Exception
  */
 function civicrm_api3_smsinbound_Updatestate($params) {
   return civicrm_api3_create_success(CRM_Smsinbox_SmsInbound::update_state($params['activity_id'], $params['read_status']), $params, 'SmsInbound', 'Updatestate');
