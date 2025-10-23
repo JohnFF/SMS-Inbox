@@ -23,7 +23,7 @@ function _civicrm_api3_smsinbound_Get_spec(&$spec) {
  *
  * @see civicrm_api3_create_success
  *
- * @throws API_Exception
+ * @throws CRM_Core_Exception
  */
 function civicrm_api3_smsinbound_Get($params) {
   // Run a sanity check on input parameters.
@@ -34,7 +34,7 @@ function civicrm_api3_smsinbound_Get($params) {
     foreach($keys as $key) {
       if (array_key_exists($key, $options)) {
         if (!is_numeric($options[$key])) {
-          throw new API_Exception(E::ts("The %1 option must be numeric.", array(1 => $key)), 'type_error');
+          throw new CRM_Core_Exception(E::ts("The %1 option must be numeric.", array(1 => $key)), 'type_error');
         }
         $options[$key] = intval($options[$key]);
       }
