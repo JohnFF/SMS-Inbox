@@ -27,14 +27,14 @@ function _civicrm_api3_smsinbound_Get_spec(&$spec) {
  */
 function civicrm_api3_smsinbound_Get($params) {
   // Run a sanity check on input parameters.
-  $options = array();
+  $options = [];
   if (array_key_exists('options', $params)) {
     $options = $params['options'];
     $keys = [ 'limit', 'offset' ];
     foreach($keys as $key) {
       if (array_key_exists($key, $options)) {
         if (!is_numeric($options[$key])) {
-          throw new API_Exception(E::ts("The %1 option must be numeric.", array(1 => $key)), 'type_error');
+          throw new API_Exception(E::ts("The %1 option must be numeric.", [1 => $key]), 'type_error');
         }
         $options[$key] = intval($options[$key]);
       }

@@ -15,9 +15,9 @@ class CRM_Smsinbox_Page_SmsInbox extends CRM_Core_Page {
 
     $start = ($page - 1) * $records_per_page;
 
-    $requestedMessages = civicrm_api3('Smsinbound', 'get', array(
-      'options' => array('limit' => $records_per_page, 'offset' => $start),
-    ));
+    $requestedMessages = civicrm_api3('Smsinbound', 'get', [
+      'options' => ['limit' => $records_per_page, 'offset' => $start],
+    ]);
 
     $totalMessages = civicrm_api3('Smsinbound', 'getcount');
 

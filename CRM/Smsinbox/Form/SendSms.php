@@ -11,12 +11,12 @@ class CRM_Smsinbox_Form_SendSms extends CRM_Core_Form {
   public function buildQuickForm() {
 
     // Add SMS provider option.
-    $smsProviders = civicrm_api3('SmsProvider', 'get', array(
-      'return' => array('title'),
-      'options' => array('limit' => 0),
-    ));
+    $smsProviders = civicrm_api3('SmsProvider', 'get', [
+      'return' => ['title'],
+      'options' => ['limit' => 0],
+    ]);
 
-    $smsProviderOptions = array();
+    $smsProviderOptions = [];
 
     foreach($smsProviders['values'] as $eachSmsProviderKey => $eachSmsProviderValue) {
       if (empty($eachSmsProviderValue['title'])) {
@@ -37,7 +37,7 @@ class CRM_Smsinbox_Form_SendSms extends CRM_Core_Form {
     // If a recipient wasn't passed in the URL, allow the user to select it.
     $recipientContactId = filter_input(INPUT_GET, 'recipient_contact_id', FILTER_VALIDATE_INT);
     if (FALSE == $recipientContactId) {
-      $this->addEntityRef('recipient_contact_id', 'Recipient', array(), TRUE);
+      $this->addEntityRef('recipient_contact_id', 'Recipient', [], TRUE);
     }
     else {
       $this->add('static', 'recipient', 'Recipient', CRM_Smsinbox_Utils::getDisplayNameWithFallback($recipientContactId));
@@ -48,17 +48,17 @@ class CRM_Smsinbox_Form_SendSms extends CRM_Core_Form {
       'textarea', // field type
       'message_text', // field name
       'Message', // field label
-      array(),
+      [],
       TRUE // is required
     );
 
-    $this->addButtons(array(
-      array(
+    $this->addButtons([
+      [
         'type' => 'submit',
         'name' => E::ts('Send SMS message'),
         'isDefault' => TRUE,
-      ),
-    ));
+      ],
+    ]);
 
     // export form elements
     $this->assign('elementNames', $this->getRenderableElementNames());
@@ -78,14 +78,14 @@ class CRM_Smsinbox_Form_SendSms extends CRM_Core_Form {
     $contactName = CRM_Smsinbox_Utils::getDisplayNameWithFallback($recipientContactId);
     try {
       $smsSender->sendSmsMessage($recipientContactId, $values['message_text'], $values['sms_provider']);
-      CRM_Core_Session::setStatus(E::ts('Message to "%1" sent', array(
+      CRM_Core_Session::setStatus(E::ts('Message to "%1" sent', [
         1 => $contactName,
-      )), 'success');
+      ]), 'success');
     }
     catch (Exception $exception) {
-      CRM_Core_Session::setStatus(E::ts('Failed to send message to "%1". Error: %2', array(
+      CRM_Core_Session::setStatus(E::ts('Failed to send message to "%1". Error: %2', [
         1 => $contactName, 2=> $exception->getMessage()
-      )), 'alert');
+      ]), 'alert');
     }
 
     parent::postProcess();
@@ -101,7 +101,7 @@ class CRM_Smsinbox_Form_SendSms extends CRM_Core_Form {
     // auto-rendered in the loop -- such as "qfKey" and "buttons".  These
     // items don't have labels.  We'll identify renderable by filtering on
     // the 'label'.
-    $elementNames = array();
+    $elementNames = [];
     foreach ($this->_elements as $element) {
       /** @var HTML_QuickForm_Element $element */
       $label = $element->getLabel();

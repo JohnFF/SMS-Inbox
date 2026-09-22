@@ -24,10 +24,10 @@ class CRM_Smsinbox_SmsSender {
     // a Mobile for the contact.
     $mobilePhoneTypeId = CRM_Core_PseudoConstant::getKey('CRM_Core_BAO_Phone', 'phone_type_id', 'Mobile');
 
-    $result = civicrm_api3('Phone', 'get', array(
+    $result = civicrm_api3('Phone', 'get', [
       'contact_id' => $recipientContactId,
       'phone_type_id' => $mobilePhoneTypeId,
-    ));
+    ]);
 
     if (0 == $result['count']) {
         throw new CRM_Core_Exception('No mobile phone found for this contact.');
@@ -41,15 +41,15 @@ class CRM_Smsinbox_SmsSender {
     }
 
     // Assemble the call parameters.
-    $smsParams = array();
+    $smsParams = [];
 
     // Use default SMS provider unless one is explicitly passed.
     if (empty($smsProviderId)) {
-      $defaultSmsProvider = civicrm_api3('SmsProvider', 'getvalue', array(
+      $defaultSmsProvider = civicrm_api3('SmsProvider', 'getvalue', [
         'sequential' => 1,
-        'return' => array('id'),
+        'return' => ['id'],
         'is_default' => 1,
-      ));
+      ]);
 
       $smsParams['provider_id'] = $defaultSmsProvider['values'][0]['id'];
     }
@@ -60,7 +60,7 @@ class CRM_Smsinbox_SmsSender {
     $activityParams['sms_text_message'] = $messageText;
     $activityParams['activity_subject'] = 'Message via SMS Inbox: ' . substr($messageText, 0, 30);
 
-    $contactIdArray = array($recipientContactId);
+    $contactIdArray = [$recipientContactId];
 
     $recipientDetailsArray = [ [ 'contact_id' => $recipientContactId, 'phone' => $phone, 'phone_type_id' => $mobilePhoneTypeId ] ];
 

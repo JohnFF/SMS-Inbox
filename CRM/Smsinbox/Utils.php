@@ -23,9 +23,9 @@ class CRM_Smsinbox_Utils {
       $message = 'You have %1 unread SMS messages. Click <a href="/civicrm/smsinbox">here</a> to read them.';
     }
 
-    CRM_Core_Session::setStatus(E::ts($message, array(
+    CRM_Core_Session::setStatus(E::ts($message, [
       1 => $unreadMessageCount,
-    )), '', 'info');
+    ]), '', 'info');
   }
 
   public static function getDisplayNameWithFallback($contactId) {
@@ -33,11 +33,11 @@ class CRM_Smsinbox_Utils {
       return 'Unknown';
     }
 
-     $contactDetails = civicrm_api3('contact', 'getsingle', array(
+     $contactDetails = civicrm_api3('contact', 'getsingle', [
       'sequential' => 1,
       'id' => $contactId,
-      'return' => array('display_name', 'email'),
-    ));
+      'return' => ['display_name', 'email'],
+    ]);
 
     return !empty($contactDetails['display_name']) ? $contactDetails['display_name'] : $contactDetails['email'];
   }
