@@ -160,8 +160,8 @@ function smsinbox_civicrm_navigationMenu(&$params) {
   //  Get the maximum key of $params
   $maxKey = max(array_keys($params));
 
-  $params[$sMailingMenuId]['child'][$maxKey + 1] = array(
-    'attributes' => array(
+  $params[$sMailingMenuId]['child'][$maxKey + 1] = [
+    'attributes' => [
       'label'      => 'SMS Inbox',
       'name'       => 'SMSInbox',
       'url'        => 'civicrm/smsinbox',
@@ -171,8 +171,8 @@ function smsinbox_civicrm_navigationMenu(&$params) {
       'parentID'   => $sMailingMenuId,
       'navID'      => $maxKey + 1,
       'active'     => 1,
-    ),
-  );
+    ],
+  ];
 }
 
 /**

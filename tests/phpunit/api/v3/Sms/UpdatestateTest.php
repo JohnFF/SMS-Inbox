@@ -46,7 +46,7 @@ class api_v3_Sms_UpdatestateTest extends \PHPUnit\Framework\TestCase implements 
    * Note how the function name begins with the word "test".
    */
   public function testApiExample() {
-    $result = civicrm_api3('Sms', 'updatestate', array('magicword' => 'sesame'));
+    $result = civicrm_api3('Sms', 'updatestate', ['magicword' => 'sesame']);
     $this->assertEquals('Twelve', $result['values'][12]['name']);
   }
 

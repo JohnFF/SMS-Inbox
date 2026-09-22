@@ -45,11 +45,11 @@ class CRM_Smsinbox_SmsSenderTest extends \PHPUnit_Framework_TestCase implements 
 
   public function testGetAddressCoordinatesWithException() {
 
-    $testContact = civicrm_api3('Contact', 'create', array(
+    $testContact = civicrm_api3('Contact', 'create', [
       'first_name' => 'test first name',
       'last_name' => 'test last name',
       'contact_type' => 'Individual',
-    ));
+    ]);
 
     try {
       CRM_Bedsafe_Utils::getAddressCoordinatesWithException($testContact['id']);
@@ -59,13 +59,13 @@ class CRM_Smsinbox_SmsSenderTest extends \PHPUnit_Framework_TestCase implements 
       $this->assertEquals(0, $exception->getCode());
     }
 
-    civicrm_api3('Address', 'create', array(
+    civicrm_api3('Address', 'create', [
       'street_address' => 'Will not translate into a geocode',
       'city' => 'London',
       'country_id' => CRM_Bedsafe_Utils::UK_COUNTRY_CODE,
       'contact_id' => $testContact['id'],
       'location_type_id' => 1,
-    ));
+    ]);
 
     try {
       CRM_Bedsafe_Utils::getAddressCoordinatesWithException($testContact['id']);
@@ -81,7 +81,7 @@ class CRM_Smsinbox_SmsSenderTest extends \PHPUnit_Framework_TestCase implements 
   }
 
   public function testGetCurrentDistricts() {
-    $shouldContainDistricts = array(); // TODO populate with districts.
+    $shouldContainDistricts = []; // TODO populate with districts.
 
     $districts = CRM_Bedsafe_Utils::getCurrentDistricts();
 
@@ -91,10 +91,10 @@ class CRM_Smsinbox_SmsSenderTest extends \PHPUnit_Framework_TestCase implements 
   }
 
   public function testGetDistanceBetweenAddresses() {
-    $guestCoordinates = array('latitude' => 51.5438399, 'longitude' => -0.1223639);
+    $guestCoordinates = ['latitude' => 51.5438399, 'longitude' => -0.1223639];
 
     // Distance = 1.288km.
-    $address1 = array('latitude' => 51.5323538, 'longitude' => -0.1199529);
+    $address1 = ['latitude' => 51.5323538, 'longitude' => -0.1199529];
     $this->assertEquals(1.288, CRM_Bedsafe_Utils::getDistanceBetweenCoordinates(
       $guestCoordinates['latitude'],
       $guestCoordinates['longitude'],
@@ -103,7 +103,7 @@ class CRM_Smsinbox_SmsSenderTest extends \PHPUnit_Framework_TestCase implements 
     ));
 
     // Distance = 10.134km.
-    $address2 = array('latitude' => 51.48862265, 'longitude' => -0.00584516);
+    $address2 = ['latitude' => 51.48862265, 'longitude' => -0.00584516];
     $this->assertEquals(10.134, CRM_Bedsafe_Utils::getDistanceBetweenCoordinates(
       $guestCoordinates['latitude'],
       $guestCoordinates['longitude'],
@@ -132,24 +132,24 @@ class CRM_Smsinbox_SmsSenderTest extends \PHPUnit_Framework_TestCase implements 
   }
 
   public function testValidationFunctions() {
-    $invalidFloats = array('string', array(), NULL, FALSE, TRUE, 100);
+    $invalidFloats = ['string', [], NULL, FALSE, TRUE, 100];
     $this->__testValidationFunction('CRM_Bedsafe_Utils::validateFloat', $invalidFloats);
 
-    $invalidInts = array('string', array(), NULL, FALSE, TRUE, 9.01);
+    $invalidInts = ['string', [], NULL, FALSE, TRUE, 9.01];
     $this->__testValidationFunction('CRM_Bedsafe_Utils::validateInt', $invalidInts);
 
-    $invalidLinks = array('string', array(), NULL, FALSE, TRUE, 9.01, 100);
+    $invalidLinks = ['string', [], NULL, FALSE, TRUE, 9.01, 100];
     $this->__testValidationFunction('CRM_Bedsafe_Utils::validateLink', $invalidLinks);
   }
 
   public function testHostelsHaveGeocodedCoordinates() {
-    $hostelDetails = civicrm_api3('Contact', 'get', array(
+    $hostelDetails = civicrm_api3('Contact', 'get', [
       'sequential' => 1,
-      'return' => array('id'),
+      'return' => ['id'],
       'contact_type' => 'Organization',
       'contact_sub_type' => 'Hostel',
-      'options' => array('limit' => 0),
-    ));
+      'options' => ['limit' => 0],
+    ]);
 
     foreach ($hostelDetails['values'] as $eachHostelDetails) {
       $this->assertTrue(is_array(CRM_Bedsafe_Utils::getAddressCoordinatesWithException($eachHostelDetails['contact_id'])));
